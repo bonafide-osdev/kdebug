@@ -1,0 +1,141 @@
+
+Discarded input sections
+
+ .comment       0x00000000       0x23 entry.o
+ .comment       0x00000000       0x23 libhelp.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.text           0x00400000      0xa70
+ start.o(.text)
+ .text          0x00400000      0x8f0 start.o
+ *(.text)
+ .text          0x004008f0        0x1 entry.o
+                0x004008f0                entry
+ *fill*         0x004008f1        0xf 
+ .text          0x00400900      0x170 libhelp.o
+                0x00400900                grab_lock
+                0x00400910                release_lock
+                0x00400920                virt_alloc
+                0x00400a20                virt_free
+ *(.text.*)
+ *(.gnu.linkonce.t.*)
+
+.iplt           0x00400a70        0x0
+ .iplt          0x00400a70        0x0 start.o
+
+.rel.dyn        0x00400a70        0x0
+ .rel.got       0x00400a70        0x0 start.o
+ .rel.iplt      0x00400a70        0x0 start.o
+ .rel.text      0x00400a70        0x0 start.o
+
+.rodata
+ *(.rodata)
+ *(.rodata.*)
+ *(.gnu.linkonce.r.*)
+
+.data           0x00400a70        0x0
+ *(.data)
+ .data          0x00400a70        0x0 entry.o
+ .data          0x00400a70        0x0 libhelp.o
+ *(.data.*)
+                0x00400a70                        start_of_bss = .
+
+.got            0x00400a70        0x0
+ .got           0x00400a70        0x0 start.o
+
+.got.plt        0x00400a70        0x0
+ .got.plt       0x00400a70        0x0 start.o
+
+.igot.plt       0x00400a70        0x0
+ .igot.plt      0x00400a70        0x0 start.o
+
+.bss            0x00400a80   0x401440
+ *(.bss)
+ .bss           0x00400a80     0x1018 start.o
+                0x00400a84                interrupt_context
+                0x00400a8c                mb_info
+                0x00400a90                kernel_cr3
+                0x00400a94                kernel_esp
+ .bss           0x00401a98        0x0 entry.o
+ *fill*         0x00401a98        0x8 
+ .bss           0x00401aa0   0x400420 libhelp.o
+ *(.bss.*)
+ *(COMMON)
+                0x00801ec0                        end_of_bss = .
+
+/DISCARD/
+ *(.comment)
+ *(.note*)
+ *(.eh_frame)
+LOAD entry.o
+LOAD libhelp.o
+LOAD start.o
+OUTPUT(kdebug.elf elf32-i386)
+
+.debug_aranges  0x00000000       0x60
+ .debug_aranges
+                0x00000000       0x20 start.o
+ .debug_aranges
+                0x00000020       0x20 entry.o
+ .debug_aranges
+                0x00000040       0x20 libhelp.o
+
+.debug_pubnames
+                0x00000000        0x0
+ .debug_pubnames
+                0x00000000        0x0 start.o
+
+.debug_info     0x00000000      0x2c6
+ .debug_info    0x00000000       0x57 start.o
+ .debug_info    0x00000057       0x39 entry.o
+ .debug_info    0x00000090      0x236 libhelp.o
+
+.debug_abbrev   0x00000000      0x1b5
+ .debug_abbrev  0x00000000       0x1d start.o
+ .debug_abbrev  0x0000001d       0x2d entry.o
+ .debug_abbrev  0x0000004a      0x16b libhelp.o
+
+.debug_line     0x00000000      0x6b9
+ .debug_line    0x00000000      0x46c start.o
+ .debug_line    0x0000046c       0x48 entry.o
+ .debug_line    0x000004b4      0x205 libhelp.o
+
+.debug_frame    0x00000000       0x8c
+ .debug_frame   0x00000000        0x0 start.o
+ .debug_frame   0x00000000       0x24 entry.o
+ .debug_frame   0x00000024       0x68 libhelp.o
+
+.debug_loc      0x00000000        0x0
+ .debug_loc     0x00000000        0x0 start.o
+
+.debug_str      0x00000000      0x1a6
+ .debug_str     0x00000000      0x1a6 entry.o
+                                 0xdc (size before relaxing)
+ .debug_str     0x000001a6        0x0 libhelp.o
+                                0x1de (size before relaxing)
+
+.debug_line_str
+                0x00000000       0x7a
+ .debug_line_str
+                0x00000000       0x7a entry.o
+                                 0x52 (size before relaxing)
+ .debug_line_str
+                0x0000007a        0x0 libhelp.o
+                                 0xa3 (size before relaxing)
+
+.debug_loclists
+                0x00000000      0x164
+ .debug_loclists
+                0x00000000      0x164 libhelp.o
+
+.debug_rnglists
+                0x00000000       0x1c
+ .debug_rnglists
+                0x00000000       0x1c libhelp.o
