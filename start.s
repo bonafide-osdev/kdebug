@@ -35,6 +35,11 @@ start_point:
 
 	call init_idt_asm
 
+	; Enable the FPU
+	clts
+	finit
+	wait
+
 	push dword [printed_message]
 	call entry
 	jmp $
